@@ -11,3 +11,7 @@ npm-debug.log*
 
 # TS build cache
 *.tsbuildinfo
+
+# PPTX build (generated assets)
+pptx-build/assets
+pptx-build/*.pdf
