@@ -1,38 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a1b30"/>
-      <stop offset="0.42" stop-color="#102842"/>
-      <stop offset="0.7" stop-color="#3a5674"/>
-      <stop offset="1" stop-color="#050e1b"/>
+      <stop offset="0" stop-color="#193c62"/>
+      <stop offset="0.4" stop-color="#3f6896"/>
+      <stop offset="0.72" stop-color="#e6ad6a"/>
+      <stop offset="1" stop-color="#33291d"/>
     </linearGradient>
-    <radialGradient id="sun" cx="66%" cy="34%" r="55%">
-      <stop offset="0" stop-color="#e8b72e" stop-opacity="0.32"/>
-      <stop offset="0.35" stop-color="#e8b72e" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#e8b72e" stop-opacity="0"/>
+    <radialGradient id="sun" cx="66%" cy="34%" r="44%">
+      <stop offset="0" stop-color="#ffd89a" stop-opacity="0.78"/>
+      <stop offset="0.3" stop-color="#ffd89a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd89a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vig" cx="50%" cy="46%" r="75%">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.66"/>
+    <radialGradient id="vig" cx="50%" cy="44%" r="80%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.42"/>
     </radialGradient>
-    <linearGradient id="cobaltShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#255aad" stop-opacity="0.0"/>
-      <stop offset="1" stop-color="#255aad" stop-opacity="0.22"/>
-    </linearGradient>
+    <filter id="haze"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="77" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="77" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
       <feComposite operator="over" in2="SourceGraphic"/>
     </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
     <rect width="1600" height="900" fill="url(#sky)"/><rect width="1600" height="900" fill="url(#sun)"/>
-    <path d="M0 900 L0 414 L0 432 L229 369 L457 404 L686 434 L914 415 L1143 367 L1371 421 L1600 432 L1600 900 Z" fill="#0b2038" opacity="0.82" filter="url(#soft)"/>
-    <path d="M0 900 L0 576 L0 554 L229 579 L457 594 L686 549 L914 562 L1143 588 L1371 584 L1600 543 L1600 900 Z" fill="#091a30" opacity="0.93"/>
-    <path d="M96 792 Q 800 612 1504 450" stroke="#e8b72e" stroke-width="1.4" stroke-dasharray="3 9" fill="none" opacity="0.6"/>
-    <g><rect x="544" y="666" width="60" height="26" fill="#0e3157"/><rect x="720" y="648" width="60" height="26" fill="#123a66"/></g>
-    <rect width="1600" height="900" fill="url(#vig)"/><rect width="1600" height="900" filter="url(#grain)" opacity="0.5"/>
-  <text x="1584" y="887" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.22" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
+    <path d="M0 900 L0 414 L0 391 L200 371 L400 439 L600 429 L800 387 L1000 374 L1200 442 L1400 425 L1600 384 L1600 900 Z" fill="#2b4668" opacity="0.85"/><polyline points="0,390.74940014417666 200,371.3349494728725 400,438.965490751314 600,428.6070897192163 800,387.4047618714453 1000,374.3460467784693 1200,442.13428381819307 1400,425.41093792597036 1600,384.4226210156967" fill="none" stroke="#8fb2e0" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 900 L0 576 L0 589 L200 544 L400 564 L600 590 L800 587 L1000 543 L1200 567 L1400 591 L1600 584 L1600 900 Z" fill="#264460" opacity="0.9"/><polyline points="0,589.403035667358 200,544.2390299172467 400,563.9203433352424 600,590.2664104911023 800,586.7150806162857 1000,542.907839038067 1200,566.6860386618425 1400,591.4360874055467 1600,583.8810772753883" fill="none" stroke="#c99a6a" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M96 792 Q 800 612 1504 450" stroke="#e8b72e" stroke-width="1.6" stroke-dasharray="4 10" fill="none" opacity="0.75"/>
+    <g><rect x="544" y="648" width="66" height="30" rx="2" fill="#1a5aa0"/><rect x="720" y="630" width="66" height="30" rx="2" fill="#2f7bc9"/><rect x="896.0000000000001" y="657" width="66" height="30" rx="2" fill="#e8b72e"/></g>
+    <g transform="translate(384 810)"><rect x="0" y="-22" width="40" height="22" rx="2" fill="#12233b"/><rect x="40" y="-14" width="15" height="14" rx="2" fill="#3a7bd5"/></g>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.5"/>
+  <text x="1584" y="887" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.28" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
 </svg>

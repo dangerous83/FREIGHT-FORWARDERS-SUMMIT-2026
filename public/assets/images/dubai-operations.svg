@@ -1,54 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="667" viewBox="0 0 1000 667" role="img" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0c2038"/>
-      <stop offset="0.42" stop-color="#123153"/>
-      <stop offset="0.7" stop-color="#c98a3a"/>
-      <stop offset="1" stop-color="#06121f"/>
+      <stop offset="0" stop-color="#1a3f6b"/>
+      <stop offset="0.4" stop-color="#3f6ea3"/>
+      <stop offset="0.72" stop-color="#f0a94e"/>
+      <stop offset="1" stop-color="#5a3a22"/>
     </linearGradient>
-    <radialGradient id="sun" cx="78%" cy="66%" r="55%">
-      <stop offset="0" stop-color="#e8b72e" stop-opacity="0.5"/>
-      <stop offset="0.35" stop-color="#e8b72e" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#e8b72e" stop-opacity="0"/>
+    <radialGradient id="sun" cx="80%" cy="60%" r="50%">
+      <stop offset="0" stop-color="#ffd68a" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#ffd68a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd68a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vig" cx="50%" cy="46%" r="75%">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.66"/>
+    <radialGradient id="vig" cx="50%" cy="44%" r="80%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.42"/>
     </radialGradient>
-    <linearGradient id="cobaltShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#255aad" stop-opacity="0.0"/>
-      <stop offset="1" stop-color="#255aad" stop-opacity="0.22"/>
-    </linearGradient>
+    <filter id="haze"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="21" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
       <feComposite operator="over" in2="SourceGraphic"/>
     </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
     <rect width="1000" height="667" fill="url(#sky)"/><rect width="1000" height="667" fill="url(#sun)"/>
-    <g fill="#081b30" opacity="0.92">
-      <rect x="600" y="160.07999999999998" width="16" height="373.52000000000004"/>
-      <polygon points="700,66.7 712,533.6 688,533.6"/>
-      <rect x="760" y="226.78000000000003" width="26" height="306.82"/>
-      <rect x="840" y="293.48" width="18" height="240.12"/>
-      <rect x="900" y="333.5" width="12" height="200.1"/>
+    <g fill="#11284a" opacity="0.95">
+      <rect x="580" y="146.74" width="18" height="400.2"/>
+      <polygon points="700,40.019999999999996 716,546.9399999999999 684,546.9399999999999"/>
+      <rect x="770" y="213.44" width="30" height="333.5"/>
+      <rect x="860" y="293.48" width="20" height="253.46"/>
     </g>
-    <g stroke="#3a7bd5" stroke-width="1.4" fill="none" opacity="0.5"><line x1="72" y1="480.24" x2="72" y2="420.24"/>
-          <line x1="38" y1="420.24" x2="132" y2="426.24"/>
-          <line x1="106" y1="423.24" x2="106" y2="442.24"/><line x1="186" y1="480.24" x2="186" y2="398.24"/>
-          <line x1="152" y1="398.24" x2="246" y2="404.24"/>
-          <line x1="220" y1="401.24" x2="220" y2="420.24"/><line x1="300" y1="480.24" x2="300" y2="376.24"/>
-          <line x1="266" y1="376.24" x2="360" y2="382.24"/>
-          <line x1="334" y1="379.24" x2="334" y2="398.24"/><line x1="414.00000000000006" y1="480.24" x2="414.00000000000006" y2="420.24"/>
-          <line x1="380.00000000000006" y1="420.24" x2="474.00000000000006" y2="426.24"/>
-          <line x1="448.00000000000006" y1="423.24" x2="448.00000000000006" y2="442.24"/><line x1="528" y1="480.24" x2="528" y2="398.24"/>
-          <line x1="494" y1="398.24" x2="588" y2="404.24"/>
-          <line x1="562" y1="401.24" x2="562" y2="420.24"/></g>
-    <g opacity="0.32"><rect x="0" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="47" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="94" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="141" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="188" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="235" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="282" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="329" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="376" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="423" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="470" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="517" y="546.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="14" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="61" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="108" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="155" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="202" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="249" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="296" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="343" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="390" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="437" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="484" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/><rect x="531" y="534.9399999999999" width="42" height="11" fill="#255aad" opacity="0.8"/><rect x="28" y="522.9399999999999" width="42" height="11" fill="#255aad" opacity="0.4"/><rect x="75" y="522.9399999999999" width="42" height="11" fill="#255aad" opacity="0.6000000000000001"/></g>
-    <rect x="0" y="533.6" width="1000" height="133.4" fill="#050f1c"/>
-    <rect width="1000" height="667" fill="url(#vig)"/><rect width="1000" height="667" filter="url(#grain)" opacity="0.5"/>
-  <text x="984" y="654" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.22" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
+    <line x1="700" y1="40.019999999999996" x2="700" y2="546.9399999999999" stroke="#ffd68a" stroke-width="1.4" opacity="0.6"/>
+    <g stroke="#0e2138" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="60" y1="493.58" x2="60" y2="415.58"/>
+      <line x1="20" y1="415.58" x2="134" y2="423.58"/>
+      <line x1="100" y1="419.58" x2="100" y2="445.58"/>
+      <line x1="38" y1="493.58" x2="82" y2="493.58"/>
+    </g>
+    <line x1="19" y1="414.58" x2="134" y2="422.58" stroke="#ffcf8a" stroke-width="1.4" opacity="0.7"/><g stroke="#0e2138" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="180.00000000000003" y1="493.58" x2="180.00000000000003" y2="389.58"/>
+      <line x1="140.00000000000003" y1="389.58" x2="254.00000000000003" y2="397.58"/>
+      <line x1="220.00000000000003" y1="393.58" x2="220.00000000000003" y2="419.58"/>
+      <line x1="158.00000000000003" y1="493.58" x2="202.00000000000003" y2="493.58"/>
+    </g>
+    <line x1="139.00000000000003" y1="388.58" x2="254.00000000000003" y2="396.58" stroke="#ffcf8a" stroke-width="1.4" opacity="0.7"/><g stroke="#0e2138" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="300" y1="493.58" x2="300" y2="363.58"/>
+      <line x1="260" y1="363.58" x2="374" y2="371.58"/>
+      <line x1="340" y1="367.58" x2="340" y2="393.58"/>
+      <line x1="278" y1="493.58" x2="322" y2="493.58"/>
+    </g>
+    <line x1="259" y1="362.58" x2="374" y2="370.58" stroke="#ffcf8a" stroke-width="1.4" opacity="0.7"/><g stroke="#0e2138" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="420.00000000000006" y1="493.58" x2="420.00000000000006" y2="415.58"/>
+      <line x1="380.00000000000006" y1="415.58" x2="494.00000000000006" y2="423.58"/>
+      <line x1="460.00000000000006" y1="419.58" x2="460.00000000000006" y2="445.58"/>
+      <line x1="398.00000000000006" y1="493.58" x2="442.00000000000006" y2="493.58"/>
+    </g>
+    <line x1="379.00000000000006" y1="414.58" x2="494.00000000000006" y2="422.58" stroke="#ffcf8a" stroke-width="1.4" opacity="0.7"/><g stroke="#0e2138" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="540" y1="493.58" x2="540" y2="389.58"/>
+      <line x1="500" y1="389.58" x2="614" y2="397.58"/>
+      <line x1="580" y1="393.58" x2="580" y2="419.58"/>
+      <line x1="518" y1="493.58" x2="562" y2="493.58"/>
+    </g>
+    <line x1="499" y1="388.58" x2="614" y2="396.58" stroke="#ffcf8a" stroke-width="1.4" opacity="0.7"/>
+    <rect x="0" y="553.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.62"/><rect x="43" y="553.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.74"/><rect x="86" y="553.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.86"/><rect x="129" y="553.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.62"/><rect x="172" y="553.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.74"/><rect x="215" y="553.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.86"/><rect x="258" y="553.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.62"/><rect x="301" y="553.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.74"/><rect x="344" y="553.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.86"/><rect x="387" y="553.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.62"/><rect x="430" y="553.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.74"/><rect x="473" y="553.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.86"/><rect x="516" y="553.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.62"/><rect x="559" y="553.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.74"/><rect x="2" y="540.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.86"/><rect x="45" y="540.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.62"/><rect x="88" y="540.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.74"/><rect x="131" y="540.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.86"/><rect x="174" y="540.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.62"/><rect x="217" y="540.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.74"/><rect x="260" y="540.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.86"/><rect x="303" y="540.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.62"/><rect x="346" y="540.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.74"/><rect x="389" y="540.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.86"/><rect x="432" y="540.61" width="40" height="12" rx="1.5" fill="#e8b72e" opacity="0.62"/><rect x="475" y="540.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.74"/><rect x="518" y="540.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.86"/><rect x="561" y="540.61" width="40" height="12" rx="1.5" fill="#255aad" opacity="0.62"/><rect x="4" y="527.61" width="40" height="12" rx="1.5" fill="#3a7bd5" opacity="0.74"/><rect x="47" y="527.61" width="40" height="12" rx="1.5" fill="#e96332" opacity="0.86"/>
+    <rect x="0" y="553.61" width="1000" height="113.39000000000001" fill="#0d2038"/>
+  <rect width="1000" height="667" fill="url(#vig)"/>
+  <rect width="1000" height="667" filter="url(#grain)" opacity="0.5"/>
+  <text x="984" y="654" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.28" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
 </svg>

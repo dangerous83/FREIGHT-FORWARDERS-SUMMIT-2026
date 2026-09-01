@@ -12,13 +12,14 @@ const dark = '#04101f';
 const leftScrim = (w, h) => Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#04101f" stop-opacity="0.96"/>
-      <stop offset="0.5" stop-color="#04101f" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#04101f" stop-opacity="0.25"/>
+      <stop offset="0" stop-color="#04101f" stop-opacity="0.9"/>
+      <stop offset="0.42" stop-color="#04101f" stop-opacity="0.42"/>
+      <stop offset="0.7" stop-color="#04101f" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#04101f" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0.5" stop-color="#04101f" stop-opacity="0"/>
-      <stop offset="1" stop-color="#04101f" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#04101f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04101f" stop-opacity="0.6"/>
     </linearGradient></defs>
     <rect width="${w}" height="${h}" fill="url(#g)"/>
     <rect width="${w}" height="${h}" fill="url(#b)"/>

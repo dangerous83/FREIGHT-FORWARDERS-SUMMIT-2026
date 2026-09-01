@@ -1,39 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="667" viewBox="0 0 1000 667" role="img" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a1c31"/>
-      <stop offset="0.42" stop-color="#102a45"/>
-      <stop offset="0.7" stop-color="#2a4a6e"/>
-      <stop offset="1" stop-color="#050f1c"/>
+      <stop offset="0" stop-color="#173a63"/>
+      <stop offset="0.4" stop-color="#3a679c"/>
+      <stop offset="0.72" stop-color="#9bb8d6"/>
+      <stop offset="1" stop-color="#2c4157"/>
     </linearGradient>
-    <radialGradient id="sun" cx="30%" cy="40%" r="55%">
-      <stop offset="0" stop-color="#8fb7e8" stop-opacity="0.28"/>
-      <stop offset="0.35" stop-color="#8fb7e8" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#8fb7e8" stop-opacity="0"/>
+    <radialGradient id="sun" cx="28%" cy="38%" r="44%">
+      <stop offset="0" stop-color="#e6eef8" stop-opacity="0.55"/>
+      <stop offset="0.3" stop-color="#e6eef8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e6eef8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vig" cx="50%" cy="46%" r="75%">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.66"/>
+    <radialGradient id="vig" cx="50%" cy="44%" r="80%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.42"/>
     </radialGradient>
-    <linearGradient id="cobaltShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#255aad" stop-opacity="0.0"/>
-      <stop offset="1" stop-color="#255aad" stop-opacity="0.22"/>
-    </linearGradient>
+    <filter id="haze"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="33" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="33" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
       <feComposite operator="over" in2="SourceGraphic"/>
     </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
     <rect width="1000" height="667" fill="url(#sky)"/><rect width="1000" height="667" fill="url(#sun)"/>
-    <path d="M0 667 L0 333.5 L0 351 L143 289 L286 323 L429 353 L571 335 L714 286 L857 341 L1000 352 L1000 667 Z" fill="#0c2440" opacity="0.85" filter="url(#soft)"/>
-    <path d="M0 667 L0 426.88 L0 447 L143 431 L286 403 L429 408 L571 452 L714 418 L857 401 L1000 422 L1000 667 Z" fill="#0a1d34" opacity="0.95"/>
-    <path d="M0 667 L0 533.6 L0 547 L143 528 L286 520 L429 531 L571 547 L714 521 L857 522 L1000 538 L1000 667 Z" fill="#06121f" opacity="1"/>
-    <path d="M0 613.64 C 350 546.9399999999999 600 633.65 1000 546.9399999999999" stroke="#132b4c" stroke-width="16" fill="none"/>
-    <path d="M0 613.64 C 350 546.9399999999999 600 633.65 1000 546.9399999999999" stroke="#e8b72e" stroke-width="1.2" stroke-dasharray="6 12" fill="none" opacity="0.55"/>
-    <rect width="1000" height="667" fill="url(#vig)"/><rect width="1000" height="667" filter="url(#grain)" opacity="0.5"/>
-  <text x="984" y="654" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.22" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
+    <path d="M0 667 L0 320.15999999999997 L0 290 L125 281 L250 352 L375 330 L500 287 L625 285 L750 355 L875 326 L1000 285 L1000 667 Z" fill="#2b4a6f" opacity="0.85"/><polyline points="0,289.8879001876828 125,280.9093344851071 250,351.9067145539661 375,329.5566877156704 500,287.04694123657384 625,284.69708327998256 750,354.5264725942599 875,325.6159475541519 1000,284.6573186567398" fill="none" stroke="#8fb6e0" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 667 L0 413.54 L0 418 L125 373 L250 411 L375 433 L500 414 L625 373 L750 415 L875 433 L1000 411 L1000 667 Z" fill="#26506f" opacity="0.9"/><polyline points="0,417.77360024179603 125,373.2292698909961 250,411.0473179154751 375,432.9963003612382 500,414.28326276360076 625,373.0402938034789 750,414.5486914166342 875,432.9807995814909 1000,410.78279449316955" fill="none" stroke="#7aa8d8" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 667 L0 533.6 L0 550 L125 527 L250 518 L375 530 L500 549 L625 525 L750 518 L875 532 L1000 549 L1000 667 Z" fill="#173248" opacity="1"/><polyline points="0,549.5931776486641 125,527.0660137051588 250,517.6613662586266 375,529.8647872776079 500,549.4297319459741 625,525.2107715004323 750,517.933156333579 875,531.7041572016246 1000,549.0505244247885" fill="none" stroke="#5f86ad" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 613.64 C 350 546.9399999999999 600 633.65 1000 546.9399999999999" stroke="#152c40" stroke-width="18" fill="none"/>
+    <path d="M0 613.64 C 350 546.9399999999999 600 633.65 1000 546.9399999999999" stroke="#e8b72e" stroke-width="1.6" stroke-dasharray="7 12" fill="none" opacity="0.7"/>
+    <g transform="translate(420 586.96)"><rect x="0" y="-22" width="40" height="22" rx="2" fill="#12233b"/><rect x="40" y="-14" width="15" height="14" rx="2" fill="#3a7bd5"/></g>
+  <rect width="1000" height="667" fill="url(#vig)"/>
+  <rect width="1000" height="667" filter="url(#grain)" opacity="0.5"/>
+  <text x="984" y="654" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.28" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
 </svg>

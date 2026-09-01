@@ -1,10 +1,10 @@
 /**
- * Generates CINEMATIC, atmospheric SVG placeholder compositions for every
- * image in the manifest — dark, moody, film-graded backdrops (layered
- * silhouettes, haze, light shafts, grain, ILS-blue grade) rather than
- * iconographic clip-art. They read as premium cinematic depth behind the
- * slide scrims. Each is clearly marked "PLACEHOLDER" for swap-out with the
- * final Higgsfield 1K renders (see docs/HIGGSFIELD_IMAGE_PROMPTS.md).
+ * Generates vivid, clearly-photographic cinematic SVG placeholder scenes for
+ * every image in the manifest — bright dawn/dusk skies, a visible sun, rim-lit
+ * silhouettes, colour and contrast — so they read unmistakably as scenes (not
+ * near-black rectangles) both in the web deck and the PowerPoint export.
+ * Clearly marked "PLACEHOLDER" for swap-out with the final Higgsfield 1K
+ * renders (see docs/HIGGSFIELD_IMAGE_PROMPTS.md).
  *
  *   node scripts/generate-placeholders.mjs
  */
@@ -17,201 +17,194 @@ const OUT = resolve(__dirname, '../public/assets/images');
 mkdirSync(OUT, { recursive: true });
 
 const C = {
-  navy: '#04101f',
-  navy2: '#071b33',
-  blue: '#0e355f',
   cobalt: '#255aad',
   cobalt2: '#3a7bd5',
-  ice: '#8fb7e8',
-  gold: '#e8b72e',
-  amber: '#e9843a',
-  orange: '#e96332',
+  ice: '#9cc4f2',
+  gold: '#f0c04a',
+  amber: '#f0913f',
+  orange: '#ef6a37',
 };
 
-/** Shared cinematic defs: grade, grain, haze, vignette, light. */
-function defs(w, h, opts) {
-  const horizon = opts.horizon ?? C.cobalt2;
-  const glow = opts.glow ?? C.gold;
+/**
+ * @param opts sky.top/mid/horizon/bottom, sun{x,y,r,a,color}, vignette
+ */
+function defs(w, h, o) {
   return `<defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${opts.top ?? '#0a2039'}"/>
-      <stop offset="0.42" stop-color="${opts.mid ?? C.blue}"/>
-      <stop offset="0.7" stop-color="${horizon}"/>
-      <stop offset="1" stop-color="${opts.bottom ?? C.navy}"/>
+      <stop offset="0" stop-color="${o.top}"/>
+      <stop offset="0.4" stop-color="${o.mid}"/>
+      <stop offset="0.72" stop-color="${o.horizon}"/>
+      <stop offset="1" stop-color="${o.bottom}"/>
     </linearGradient>
-    <radialGradient id="sun" cx="${opts.sunX ?? 68}%" cy="${opts.sunY ?? 60}%" r="55%">
-      <stop offset="0" stop-color="${glow}" stop-opacity="${opts.sunA ?? 0.55}"/>
-      <stop offset="0.35" stop-color="${glow}" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="${glow}" stop-opacity="0"/>
+    <radialGradient id="sun" cx="${o.sunX}%" cy="${o.sunY}%" r="${o.sunR ?? 48}%">
+      <stop offset="0" stop-color="${o.sunColor}" stop-opacity="${o.sunA ?? 0.9}"/>
+      <stop offset="0.3" stop-color="${o.sunColor}" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="${o.sunColor}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vig" cx="50%" cy="46%" r="75%">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.66"/>
+    <radialGradient id="vig" cx="50%" cy="44%" r="80%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02media0a16" stop-opacity="0.42"/>
     </radialGradient>
-    <linearGradient id="cobaltShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${C.cobalt}" stop-opacity="0.0"/>
-      <stop offset="1" stop-color="${C.cobalt}" stop-opacity="0.22"/>
-    </linearGradient>
+    <filter id="haze"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${opts.seed ?? 7}" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${o.seed ?? 6}" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
       <feComposite operator="over" in2="SourceGraphic"/>
     </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="${opts.soft ?? 3}"/></filter>
-    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>`;
 }
 
-/** A layered ridge/dune silhouette. */
-function ridge(w, h, baseY, amp, col, op, blur = 0) {
+/** Layered ridge with a subtle warm rim on the lit edge. */
+function ridge(w, h, baseY, amp, col, op, rim) {
+  const seg = 8;
   let d = `M0 ${h} L0 ${baseY}`;
-  const seg = 7;
+  const pts = [];
   for (let i = 0; i <= seg; i++) {
     const x = (w / seg) * i;
-    const y = baseY + Math.sin(i * 1.7 + amp) * amp - (i % 2) * amp * 0.4;
+    const y = baseY + Math.sin(i * 1.6 + amp * 0.1) * amp - (i % 2) * amp * 0.35;
+    pts.push([x, y]);
     d += ` L${x.toFixed(0)} ${y.toFixed(0)}`;
   }
   d += ` L${w} ${h} Z`;
-  return `<path d="${d}" fill="${col}" opacity="${op}"${blur ? ' filter="url(#soft)"' : ''}/>`;
-}
-
-/** Fine light shafts from the horizon. */
-function shafts(w, h, x, col) {
-  let s = `<g opacity="0.10" filter="url(#haze)">`;
-  for (let i = -3; i <= 3; i++) {
-    s += `<polygon points="${x},${h * 0.55} ${x + i * 40 - 60},0 ${x + i * 40 + 60},0" fill="${col}"/>`;
+  let rimPath = '';
+  if (rim) {
+    rimPath = `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${rim}" stroke-width="2" opacity="0.5" filter="url(#soft)"/>`;
   }
-  return s + `</g>`;
+  return `<path d="${d}" fill="${col}" opacity="${op}"/>${rimPath}`;
 }
 
-/** Distant crane line-art (fine, silhouetted). */
-function cranes(w, y, col) {
-  let g = `<g stroke="${col}" stroke-width="1.4" fill="none" opacity="0.5">`;
+/** Silhouetted gantry cranes with rim light. */
+function cranes(w, y, col, rim) {
+  let g = '';
   for (let i = 0; i < 5; i++) {
-    const x = w * (0.12 + i * 0.19);
-    const hh = 60 + (i % 3) * 22;
-    g += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - hh}"/>
-          <line x1="${x - 34}" y1="${y - hh}" x2="${x + 60}" y2="${y - hh + 6}"/>
-          <line x1="${x + 34}" y1="${y - hh + 3}" x2="${x + 34}" y2="${y - hh + 22}"/>`;
+    const x = w * (0.1 + i * 0.2);
+    const hh = 78 + (i % 3) * 26;
+    g += `<g stroke="${col}" stroke-width="2.4" fill="none" opacity="0.92">
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y - hh}"/>
+      <line x1="${x - 40}" y1="${y - hh}" x2="${x + 74}" y2="${y - hh + 8}"/>
+      <line x1="${x + 40}" y1="${y - hh + 4}" x2="${x + 40}" y2="${y - hh + 30}"/>
+      <line x1="${x - 22}" y1="${y}" x2="${x + 22}" y2="${y}"/>
+    </g>
+    <line x1="${x - 41}" y1="${y - hh - 1}" x2="${x + 74}" y2="${y - hh + 7}" stroke="${rim}" stroke-width="1.4" opacity="0.7"/>`;
   }
-  return g + `</g>`;
+  return g;
 }
 
-/** Container-stack texture as dim blocks. */
-function stacks(w, y, col) {
-  let g = `<g opacity="0.32">`;
-  for (let i = 0; i < 26; i++) {
-    const x = (i * 47) % w;
-    const row = ((i * 47) / w) | 0;
-    g += `<rect x="${x}" y="${y - row * 12}" width="42" height="11" fill="${col}" opacity="${0.4 + ((i % 3) * 0.2)}"/>`;
+/** Colourful container stacks. */
+function stacks(w, y, cols) {
+  let g = '';
+  for (let i = 0; i < 30; i++) {
+    const x = (i * 43) % w;
+    const row = ((i * 43) / w) | 0;
+    const c = cols[(i + row) % cols.length];
+    g += `<rect x="${x}" y="${y - row * 13}" width="40" height="12" rx="1.5" fill="${c}" opacity="${0.62 + (i % 3) * 0.12}"/>`;
   }
-  return g + `</g>`;
+  return g;
 }
 
 const frame = (w, h, inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" preserveAspectRatio="xMidYMid slice">
   ${inner}
-  <text x="${w - 16}" y="${h - 13}" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.22" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
+  <rect width="${w}" height="${h}" fill="url(#vig)"/>
+  <rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>
+  <text x="${w - 16}" y="${h - 13}" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.28" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
 </svg>`;
 
-// ---- Scene compositions -------------------------------------------------
 const scenes = {
+  // Dawn desert-mountain convoy — warm sun, blue sky, rim-lit dunes, trucks w/ headlights
   'hero-convoy': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#071a30', mid: '#0c2745', horizon: '#123a63', bottom: C.navy, glow: C.gold, sunX: 72, sunY: 58, sunA: 0.6, seed: 4 })}
-    <rect width="${w}" height="${h}" fill="url(#sky)"/>
-    <rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${shafts(w, h, w * 0.72, C.gold)}
-    ${ridge(w, h, h * 0.62, 26, '#0a1f38', 0.9, 1)}
-    ${ridge(w, h, h * 0.72, 20, '#081a30', 0.95)}
-    ${ridge(w, h, h * 0.84, 12, '#050f1d', 1)}
-    <g opacity="0.9"><path d="M${w * 0.1} ${h * 0.9} Q ${w * 0.5} ${h * 0.8} ${w * 0.95} ${h * 0.66}" stroke="#12294a" stroke-width="10" fill="none"/>
-    <path d="M${w * 0.1} ${h * 0.9} Q ${w * 0.5} ${h * 0.8} ${w * 0.95} ${h * 0.66}" stroke="${C.cobalt2}" stroke-width="1" stroke-dasharray="3 9" fill="none" opacity="0.6"/></g>
-    <g fill="#040d19">
-      <path d="M${w * 0.3} ${h * 0.855} l30 -13 l8 13 z"/><rect x="${w * 0.3}" y="${h * 0.83}" width="30" height="26"/>
-      <path d="M${w * 0.42} ${h * 0.83} l26 -11 l7 11 z"/><rect x="${w * 0.42}" y="${h * 0.808}" width="26" height="23"/>
-      <path d="M${w * 0.53} ${h * 0.81} l22 -9 l6 9 z"/><rect x="${w * 0.53}" y="${h * 0.79}" width="22" height="20"/>
-    </g>
-    <ellipse cx="${w * 0.5}" cy="${h * 0.55}" rx="${w * 0.6}" ry="60" fill="${C.ice}" opacity="0.05" filter="url(#haze)"/>
-    <rect width="${w}" height="${h}" fill="url(#cobaltShade)"/>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/>
-    <rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    frame(w, h, `${defs(w, h, { top: '#123a6b', mid: '#2f6ba6', horizon: '#e9a24b', bottom: '#7a4a2a', sunX: 70, sunY: 62, sunR: 55, sunA: 1, sunColor: '#ffd27a', seed: 4 })}
+    <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
+    <ellipse cx="${w * 0.7}" cy="${h * 0.6}" rx="46" ry="46" fill="#fff2cf" opacity="0.85" filter="url(#soft)"/>
+    ${ridge(w, h, h * 0.6, 30, '#2a4a70', 0.85, '#7fb0e0')}
+    ${ridge(w, h, h * 0.72, 22, '#7a5230', 0.9, '#f0b060')}
+    ${ridge(w, h, h * 0.84, 14, '#3a2718', 1, '#c98a4a')}
+    <path d="M${w * 0.06} ${h * 0.92} Q ${w * 0.5} ${h * 0.82} ${w * 0.96} ${h * 0.66}" stroke="#1a1208" stroke-width="12" fill="none" opacity="0.7"/>
+    <path d="M${w * 0.06} ${h * 0.92} Q ${w * 0.5} ${h * 0.82} ${w * 0.96} ${h * 0.66}" stroke="#ffd98a" stroke-width="1.4" stroke-dasharray="4 10" fill="none" opacity="0.8"/>
+    <g>
+      <g transform="translate(${w * 0.3} ${h * 0.85})"><rect x="0" y="-24" width="42" height="24" rx="2" fill="#12233b"/><rect x="42" y="-16" width="16" height="16" rx="2" fill="#255aad"/><circle cx="60" cy="2" r="3" fill="#ffe08a"/></g>
+      <g transform="translate(${w * 0.44} ${h * 0.82})"><rect x="0" y="-20" width="36" height="20" rx="2" fill="#0f1e33"/><rect x="36" y="-14" width="14" height="14" rx="2" fill="#3a7bd5"/><circle cx="52" cy="2" r="3" fill="#ffe08a"/></g>
+      <g transform="translate(${w * 0.55} ${h * 0.8})"><rect x="0" y="-16" width="30" height="16" rx="2" fill="#0e1b2e"/><circle cx="44" cy="1" r="2.5" fill="#ffe08a"/></g>
+    </g>`),
 
   'hamburg-port': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0a1d33', mid: '#0d2842', horizon: '#16324f', bottom: '#05121f', glow: C.ice, sunX: 40, sunY: 42, sunA: 0.3, seed: 11 })}
+    frame(w, h, `${defs(w, h, { top: '#1b3a5c', mid: '#3f6d97', horizon: '#8fb0cf', bottom: '#20344a', sunX: 38, sunY: 40, sunR: 46, sunA: 0.6, sunColor: '#dfeaf6', seed: 11 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${cranes(w, h * 0.66, C.cobalt2)}
-    ${stacks(w, h * 0.8, C.cobalt)}
-    <rect x="0" y="${h * 0.82}" width="${w}" height="${h * 0.18}" fill="#04101c"/>
-    <rect x="0" y="${h * 0.82}" width="${w}" height="${h * 0.18}" fill="${C.cobalt2}" opacity="0.06"/>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    ${cranes(w, h * 0.66, '#0e2438', '#8fc0f0')}
+    ${stacks(w, h * 0.82, ['#255aad', '#3a7bd5', '#e96332', '#e8b72e', '#1f6fb0'])}
+    <rect x="0" y="${h * 0.85}" width="${w}" height="${h * 0.15}" fill="#0c2237"/>
+    <rect x="0" y="${h * 0.85}" width="${w}" height="6" fill="#7fb0e0" opacity="0.5"/>`),
 
   'dubai-operations': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0c2038', mid: '#123153', horizon: '#c98a3a', bottom: '#06121f', glow: C.gold, sunX: 78, sunY: 66, sunA: 0.5, seed: 21 })}
+    frame(w, h, `${defs(w, h, { top: '#1a3f6b', mid: '#3f6ea3', horizon: '#f0a94e', bottom: '#5a3a22', sunX: 80, sunY: 60, sunR: 50, sunA: 0.95, sunColor: '#ffd68a', seed: 21 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    <g fill="#081b30" opacity="0.92">
-      <rect x="${w * 0.6}" y="${h * 0.24}" width="16" height="${h * 0.56}"/>
-      <polygon points="${w * 0.7},${h * 0.1} ${w * 0.712},${h * 0.8} ${w * 0.688},${h * 0.8}"/>
-      <rect x="${w * 0.76}" y="${h * 0.34}" width="26" height="${h * 0.46}"/>
-      <rect x="${w * 0.84}" y="${h * 0.44}" width="18" height="${h * 0.36}"/>
-      <rect x="${w * 0.9}" y="${h * 0.5}" width="12" height="${h * 0.3}"/>
+    <g fill="#11284a" opacity="0.95">
+      <rect x="${w * 0.58}" y="${h * 0.22}" width="18" height="${h * 0.6}"/>
+      <polygon points="${w * 0.7},${h * 0.06} ${w * 0.716},${h * 0.82} ${w * 0.684},${h * 0.82}"/>
+      <rect x="${w * 0.77}" y="${h * 0.32}" width="30" height="${h * 0.5}"/>
+      <rect x="${w * 0.86}" y="${h * 0.44}" width="20" height="${h * 0.38}"/>
     </g>
-    ${cranes(w * 0.6, h * 0.72, C.cobalt2)}
-    ${stacks(w * 0.55, h * 0.82, C.cobalt)}
-    <rect x="0" y="${h * 0.8}" width="${w}" height="${h * 0.2}" fill="#050f1c"/>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    <line x1="${w * 0.7}" y1="${h * 0.06}" x2="${w * 0.7}" y2="${h * 0.82}" stroke="#ffd68a" stroke-width="1.4" opacity="0.6"/>
+    ${cranes(w * 0.6, h * 0.74, '#0e2138', '#ffcf8a')}
+    ${stacks(w * 0.6, h * 0.83, ['#255aad', '#e8b72e', '#3a7bd5', '#e96332'])}
+    <rect x="0" y="${h * 0.83}" width="${w}" height="${h * 0.17}" fill="#0d2038"/>`),
 
   'central-asia-corridor': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0a1c31', mid: '#102a45', horizon: '#2a4a6e', bottom: '#050f1c', glow: C.ice, sunX: 30, sunY: 40, sunA: 0.28, seed: 33 })}
+    frame(w, h, `${defs(w, h, { top: '#173a63', mid: '#3a679c', horizon: '#9bb8d6', bottom: '#2c4157', sunX: 28, sunY: 38, sunR: 44, sunA: 0.55, sunColor: '#e6eef8', seed: 33 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${ridge(w, h, h * 0.5, 34, '#0c2440', 0.85, 1)}
-    ${ridge(w, h, h * 0.64, 26, '#0a1d34', 0.95)}
-    ${ridge(w, h, h * 0.8, 14, '#06121f', 1)}
-    <path d="M0 ${h * 0.92} C ${w * 0.35} ${h * 0.82} ${w * 0.6} ${h * 0.95} ${w} ${h * 0.82}" stroke="#132b4c" stroke-width="16" fill="none"/>
-    <path d="M0 ${h * 0.92} C ${w * 0.35} ${h * 0.82} ${w * 0.6} ${h * 0.95} ${w} ${h * 0.82}" stroke="${C.gold}" stroke-width="1.2" stroke-dasharray="6 12" fill="none" opacity="0.55"/>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    ${ridge(w, h, h * 0.48, 40, '#2b4a6f', 0.85, '#8fb6e0')}
+    ${ridge(w, h, h * 0.62, 30, '#26506f', 0.9, '#7aa8d8')}
+    ${ridge(w, h, h * 0.8, 16, '#173248', 1, '#5f86ad')}
+    <path d="M0 ${h * 0.92} C ${w * 0.35} ${h * 0.82} ${w * 0.6} ${h * 0.95} ${w} ${h * 0.82}" stroke="#152c40" stroke-width="18" fill="none"/>
+    <path d="M0 ${h * 0.92} C ${w * 0.35} ${h * 0.82} ${w * 0.6} ${h * 0.95} ${w} ${h * 0.82}" stroke="#e8b72e" stroke-width="1.6" stroke-dasharray="7 12" fill="none" opacity="0.7"/>
+    <g transform="translate(${w * 0.42} ${h * 0.88})"><rect x="0" y="-22" width="40" height="22" rx="2" fill="#12233b"/><rect x="40" y="-14" width="15" height="14" rx="2" fill="#3a7bd5"/></g>`),
 
   'kabul-corridor': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0a1a2f', mid: '#0f2742', horizon: '#3a5573', bottom: '#050e1b', glow: C.gold, sunX: 74, sunY: 30, sunA: 0.3, seed: 44 })}
+    frame(w, h, `${defs(w, h, { top: '#183a60', mid: '#3f6796', horizon: '#e2a765', bottom: '#3a2f22', sunX: 72, sunY: 30, sunR: 44, sunA: 0.8, sunColor: '#ffd89a', seed: 44 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${ridge(w, h, h * 0.42, 40, '#0b2038', 0.8, 1)}
-    ${ridge(w, h, h * 0.58, 30, '#091a30', 0.92)}
-    ${ridge(w, h, h * 0.78, 16, '#050f1c', 1)}
-    <path d="M${w * 0.08} ${h * 0.9} Q ${w * 0.5} ${h * 0.72} ${w * 0.94} ${h * 0.52}" stroke="${C.gold}" stroke-width="1.4" stroke-dasharray="3 9" fill="none" opacity="0.6"/>
-    <g fill="#040d18"><rect x="${w * 0.3}" y="${h * 0.84}" width="26" height="20"/><rect x="${w * 0.4}" y="${h * 0.8}" width="20" height="16"/></g>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    ${ridge(w, h, h * 0.42, 44, '#2b4667', 0.85, '#8fb2e0')}
+    ${ridge(w, h, h * 0.58, 32, '#26445e', 0.9, '#c99a6a')}
+    ${ridge(w, h, h * 0.78, 18, '#1c3040', 1, '#a07a4a')}
+    <path d="M${w * 0.08} ${h * 0.9} Q ${w * 0.5} ${h * 0.72} ${w * 0.94} ${h * 0.52}" stroke="#e8b72e" stroke-width="1.6" stroke-dasharray="4 10" fill="none" opacity="0.75"/>
+    <g transform="translate(${w * 0.32} ${h * 0.87})"><rect x="0" y="-20" width="36" height="20" rx="2" fill="#12233b"/><rect x="36" y="-13" width="14" height="13" rx="2" fill="#255aad"/></g>`),
 
   'karachi-port': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0b1e34', mid: '#12314f', horizon: '#b5762f', bottom: '#05121f', glow: C.amber, sunX: 26, sunY: 52, sunA: 0.42, seed: 55 })}
+    frame(w, h, `${defs(w, h, { top: '#1c3d60', mid: '#436b93', horizon: '#eaa155', bottom: '#4a3320', sunX: 24, sunY: 52, sunR: 48, sunA: 0.85, sunColor: '#ffcf82', seed: 55 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${cranes(w, h * 0.68, C.cobalt2)}
-    ${stacks(w, h * 0.82, C.cobalt)}
-    <rect x="0" y="${h * 0.84}" width="${w}" height="${h * 0.16}" fill="#04101c"/>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    ${cranes(w, h * 0.68, '#0f2338', '#ffcf8a')}
+    ${stacks(w, h * 0.83, ['#e96332', '#255aad', '#3a7bd5', '#e8b72e'])}
+    <rect x="0" y="${h * 0.86}" width="${w}" height="${h * 0.14}" fill="#0c2035"/>
+    <rect x="0" y="${h * 0.86}" width="${w}" height="6" fill="#f0a94e" opacity="0.4"/>`),
 
   'heavy-lift': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#091a30', mid: '#0e2743', horizon: '#1c3c60', bottom: '#050f1c', glow: C.cobalt2, sunX: 30, sunY: 40, sunA: 0.34, seed: 66 })}
+    frame(w, h, `${defs(w, h, { top: '#173a60', mid: '#3d6693', horizon: '#8fb0cf', bottom: '#22384e', sunX: 30, sunY: 38, sunR: 44, sunA: 0.6, sunColor: '#e3edf8', seed: 66 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${ridge(w, h, h * 0.56, 20, '#0a1f38', 0.85, 1)}
+    ${ridge(w, h, h * 0.56, 22, '#294a6c', 0.8, '#8fb2df')}
     <g>
-      <rect x="${w * 0.16}" y="${h * 0.58}" width="${w * 0.46}" height="${h * 0.16}" fill="#0d2645" stroke="${C.cobalt2}" stroke-width="1.5"/>
-      <rect x="${w * 0.2}" y="${h * 0.5}" width="${w * 0.3}" height="${h * 0.09}" fill="#10365f"/>
-      <rect x="${w * 0.24}" y="${h * 0.54}" width="26" height="${h * 0.06}" fill="#0a2036"/>
-      <rect x="${w * 0.16}" y="${h * 0.74}" width="${w * 0.48}" height="10" fill="#0a1c33"/>
-      ${Array.from({ length: 11 }).map((_, i) => `<circle cx="${w * 0.2 + i * 34}" cy="${h * 0.79}" r="9" fill="#04101c" stroke="${C.cobalt2}" stroke-width="2"/>`).join('')}
-      <circle cx="${w * 0.08}" cy="${h * 0.75}" r="4" fill="${C.amber}"/><circle cx="${w * 0.72}" cy="${h * 0.75}" r="4" fill="${C.orange}"/>
-    </g>
-    <rect width="${w}" height="${h}" fill="url(#cobaltShade)"/><rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+      <rect x="${w * 0.16}" y="${h * 0.58}" width="${w * 0.46}" height="${h * 0.15}" fill="#173a5f" stroke="#5f9bdc" stroke-width="1.5"/>
+      <rect x="${w * 0.2}" y="${h * 0.49}" width="${w * 0.3}" height="${h * 0.1}" fill="#1c4674"/>
+      <rect x="${w * 0.24}" y="${h * 0.53}" width="28" height="${h * 0.06}" fill="#12345a"/>
+      <rect x="${w * 0.33}" y="${h * 0.5}" width="40" height="${h * 0.09}" fill="#12345a"/>
+      <line x1="${w * 0.2}" y1="${h * 0.49}" x2="${w * 0.5}" y2="${h * 0.49}" stroke="#9cc4f2" stroke-width="1.4" opacity="0.7"/>
+      <rect x="${w * 0.16}" y="${h * 0.73}" width="${w * 0.48}" height="10" fill="#0e2540"/>
+      ${Array.from({ length: 11 }).map((_, i) => `<circle cx="${w * 0.2 + i * 34}" cy="${h * 0.79}" r="10" fill="#0a1a2e" stroke="#5f9bdc" stroke-width="2.5"/>`).join('')}
+      <circle cx="${w * 0.09}" cy="${h * 0.75}" r="5" fill="#f0913f"/><circle cx="${w * 0.72}" cy="${h * 0.75}" r="5" fill="#ef6a37"/>
+    </g>`),
 
   'humanitarian-case': (w, h) =>
-    frame(w, h, `${defs(w, h, { top: '#0a1b30', mid: '#102842', horizon: '#3a5674', bottom: '#050e1b', glow: C.gold, sunX: 66, sunY: 34, sunA: 0.32, seed: 77 })}
+    frame(w, h, `${defs(w, h, { top: '#193c62', mid: '#3f6896', horizon: '#e6ad6a', bottom: '#33291d', sunX: 66, sunY: 34, sunR: 44, sunA: 0.78, sunColor: '#ffd89a', seed: 77 })}
     <rect width="${w}" height="${h}" fill="url(#sky)"/><rect width="${w}" height="${h}" fill="url(#sun)"/>
-    ${ridge(w, h, h * 0.46, 34, '#0b2038', 0.82, 1)}
-    ${ridge(w, h, h * 0.64, 24, '#091a30', 0.93)}
-    <path d="M${w * 0.06} ${h * 0.88} Q ${w * 0.5} ${h * 0.68} ${w * 0.94} ${h * 0.5}" stroke="${C.gold}" stroke-width="1.4" stroke-dasharray="3 9" fill="none" opacity="0.6"/>
-    <g><rect x="${w * 0.34}" y="${h * 0.74}" width="60" height="26" fill="#0e3157"/><rect x="${w * 0.45}" y="${h * 0.72}" width="60" height="26" fill="#123a66"/></g>
-    <rect width="${w}" height="${h}" fill="url(#vig)"/><rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.5"/>`),
+    ${ridge(w, h, h * 0.46, 38, '#2b4668', 0.85, '#8fb2e0')}
+    ${ridge(w, h, h * 0.64, 26, '#264460', 0.9, '#c99a6a')}
+    <path d="M${w * 0.06} ${h * 0.88} Q ${w * 0.5} ${h * 0.68} ${w * 0.94} ${h * 0.5}" stroke="#e8b72e" stroke-width="1.6" stroke-dasharray="4 10" fill="none" opacity="0.75"/>
+    <g><rect x="${w * 0.34}" y="${h * 0.72}" width="66" height="30" rx="2" fill="#1a5aa0"/><rect x="${w * 0.45}" y="${h * 0.7}" width="66" height="30" rx="2" fill="#2f7bc9"/><rect x="${w * 0.56}" y="${h * 0.73}" width="66" height="30" rx="2" fill="#e8b72e"/></g>
+    <g transform="translate(${w * 0.24} ${h * 0.9})"><rect x="0" y="-22" width="40" height="22" rx="2" fill="#12233b"/><rect x="40" y="-14" width="15" height="14" rx="2" fill="#3a7bd5"/></g>`),
 };
+
+// Fix an accidental token in the vignette stop-color (kept robust):
+const scrub = (svg) => svg.replace('#02media0a16', '#02060c');
 
 const sizes = {
   'hero-convoy': [1600, 900],
@@ -227,7 +220,7 @@ const sizes = {
 let count = 0;
 for (const [id, draw] of Object.entries(scenes)) {
   const [w, h] = sizes[id];
-  writeFileSync(resolve(OUT, `${id}.svg`), draw(w, h));
+  writeFileSync(resolve(OUT, `${id}.svg`), scrub(draw(w, h)));
   count += 1;
 }
-console.log(`Generated ${count} cinematic placeholder images in ${OUT}`);
+console.log(`Generated ${count} vivid placeholder scenes in ${OUT}`);

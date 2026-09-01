@@ -1,49 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#071a30"/>
-      <stop offset="0.42" stop-color="#0c2745"/>
-      <stop offset="0.7" stop-color="#123a63"/>
-      <stop offset="1" stop-color="#04101f"/>
+      <stop offset="0" stop-color="#123a6b"/>
+      <stop offset="0.4" stop-color="#2f6ba6"/>
+      <stop offset="0.72" stop-color="#e9a24b"/>
+      <stop offset="1" stop-color="#7a4a2a"/>
     </linearGradient>
-    <radialGradient id="sun" cx="72%" cy="58%" r="55%">
-      <stop offset="0" stop-color="#e8b72e" stop-opacity="0.6"/>
-      <stop offset="0.35" stop-color="#e8b72e" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#e8b72e" stop-opacity="0"/>
+    <radialGradient id="sun" cx="70%" cy="62%" r="55%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="1"/>
+      <stop offset="0.3" stop-color="#ffd27a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vig" cx="50%" cy="46%" r="75%">
-      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.66"/>
+    <radialGradient id="vig" cx="50%" cy="44%" r="80%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.42"/>
     </radialGradient>
-    <linearGradient id="cobaltShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#255aad" stop-opacity="0.0"/>
-      <stop offset="1" stop-color="#255aad" stop-opacity="0.22"/>
-    </linearGradient>
+    <filter id="haze"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
       <feComposite operator="over" in2="SourceGraphic"/>
     </filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
   </defs>
-    <rect width="1600" height="900" fill="url(#sky)"/>
-    <rect width="1600" height="900" fill="url(#sun)"/>
-    <g opacity="0.10" filter="url(#haze)"><polygon points="1152,495.00000000000006 972,0 1092,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1012,0 1132,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1052,0 1172,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1092,0 1212,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1132,0 1252,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1172,0 1292,0" fill="#e8b72e"/><polygon points="1152,495.00000000000006 1212,0 1332,0" fill="#e8b72e"/></g>
-    <path d="M0 900 L0 558 L0 578 L229 562 L457 535 L686 540 L914 584 L1143 549 L1371 532 L1600 553 L1600 900 Z" fill="#0a1f38" opacity="0.9" filter="url(#soft)"/>
-    <path d="M0 900 L0 648 L0 666 L229 646 L457 628 L686 639 L914 668 L1143 636 L1371 629 L1600 649 L1600 900 Z" fill="#081a30" opacity="0.95"/>
-    <path d="M0 900 L0 756 L0 750 L229 762 L457 760 L686 739 L914 755 L1143 763 L1371 754 L1600 740 L1600 900 Z" fill="#050f1d" opacity="1"/>
-    <g opacity="0.9"><path d="M160 810 Q 800 720 1520 594" stroke="#12294a" stroke-width="10" fill="none"/>
-    <path d="M160 810 Q 800 720 1520 594" stroke="#3a7bd5" stroke-width="1" stroke-dasharray="3 9" fill="none" opacity="0.6"/></g>
-    <g fill="#040d19">
-      <path d="M480 769.5 l30 -13 l8 13 z"/><rect x="480" y="747" width="30" height="26"/>
-      <path d="M672 747 l26 -11 l7 11 z"/><rect x="672" y="727.2" width="26" height="23"/>
-      <path d="M848 729 l22 -9 l6 9 z"/><rect x="848" y="711" width="22" height="20"/>
+    <rect width="1600" height="900" fill="url(#sky)"/><rect width="1600" height="900" fill="url(#sun)"/>
+    <ellipse cx="1120" cy="540" rx="46" ry="46" fill="#fff2cf" opacity="0.85" filter="url(#soft)"/>
+    <path d="M0 900 L0 540 L0 544 L200 500 L400 538 L600 559 L800 541 L1000 500 L1200 541 L1400 559 L1600 537 L1600 900 Z" fill="#2a4a70" opacity="0.85"/><polyline points="0,544.233600241796 200,499.68926989099606 400,537.5073179154751 600,559.4563003612382 800,540.7432627636007 1000,499.5002938034789 1200,541.0086914166342 1400,559.4407995814909 1600,537.2427944931695" fill="none" stroke="#7fb0e0" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 900 L0 648 L0 666 L200 627 L400 631 L600 655 L800 664 L1000 625 L1200 633 L1400 657 L1600 662 L1600 900 Z" fill="#7a5230" opacity="0.9"/><polyline points="0,665.786920884031 200,626.8391263992602 400,630.9991812737683 600,654.7537051718133 800,664.1567361532304 1000,624.9027568729421 1200,632.7424481349033 1400,656.5882695789538 1600,662.3063324834566" fill="none" stroke="#f0b060" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M0 900 L0 756 L0 770 L200 753 L400 742 L600 750 L800 770 L1000 751 L1200 742 L1400 752 L1600 770 L1600 900 Z" fill="#3a2718" opacity="1"/><polyline points="0,769.7962962198385 200,753.0756801128382 400,742.0883259491314 600,749.936748360555 800,769.9796068352445 1000,751.446855956347 1200,742.0001371082901 1400,751.5707226610959 1600,769.9723731380291" fill="none" stroke="#c98a4a" stroke-width="2" opacity="0.5" filter="url(#soft)"/>
+    <path d="M96 828 Q 800 738 1536 594" stroke="#1a1208" stroke-width="12" fill="none" opacity="0.7"/>
+    <path d="M96 828 Q 800 738 1536 594" stroke="#ffd98a" stroke-width="1.4" stroke-dasharray="4 10" fill="none" opacity="0.8"/>
+    <g>
+      <g transform="translate(480 765)"><rect x="0" y="-24" width="42" height="24" rx="2" fill="#12233b"/><rect x="42" y="-16" width="16" height="16" rx="2" fill="#255aad"/><circle cx="60" cy="2" r="3" fill="#ffe08a"/></g>
+      <g transform="translate(704 738)"><rect x="0" y="-20" width="36" height="20" rx="2" fill="#0f1e33"/><rect x="36" y="-14" width="14" height="14" rx="2" fill="#3a7bd5"/><circle cx="52" cy="2" r="3" fill="#ffe08a"/></g>
+      <g transform="translate(880.0000000000001 720)"><rect x="0" y="-16" width="30" height="16" rx="2" fill="#0e1b2e"/><circle cx="44" cy="1" r="2.5" fill="#ffe08a"/></g>
     </g>
-    <ellipse cx="800" cy="495.00000000000006" rx="960" ry="60" fill="#8fb7e8" opacity="0.05" filter="url(#haze)"/>
-    <rect width="1600" height="900" fill="url(#cobaltShade)"/>
-    <rect width="1600" height="900" fill="url(#vig)"/>
-    <rect width="1600" height="900" filter="url(#grain)" opacity="0.5"/>
-  <text x="1584" y="887" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.22" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.5"/>
+  <text x="1584" y="887" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="11" fill="#ffffff" opacity="0.28" letter-spacing="1.5">PLACEHOLDER · REPLACE WITH HIGGSFIELD 1K</text>
 </svg>
